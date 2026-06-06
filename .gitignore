@@ -1,0 +1,17 @@
+# User-specific files
+appsettings.local.json
+
+# .NET artifacts
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+
+.vs/

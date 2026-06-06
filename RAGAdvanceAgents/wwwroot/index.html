@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Agente RAG Avanzado - Consola Web</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Highlight.js CSS (GitHub Dark theme) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">⚡</div>
+                <div class="logo-text">
+                    <h1>RAG Agent</h1>
+                    <p>Acceso Semántico & BD Relacional</p>
+                </div>
+            </div>
+            <div class="header-status">
+                <div class="status-indicator">
+                    <span class="status-dot green"></span>
+                    <span id="system-status-text">Cargando...</span>
+                </div>
+                <div class="system-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Chat Model:</span>
+                        <span id="chat-model-name" class="meta-value">--</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Embedding Model:</span>
+                        <span id="embedding-model-name" class="meta-value">--</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Endpoint:</span>
+                        <span id="endpoint-url" class="meta-value">--</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="workspace">
+            <!-- Left Workspace: Chat Area -->
+            <section class="chat-section">
+                <div class="chat-history" id="chat-history-container">
+                    <!-- Welcome message -->
+                    <div class="message assistant-message welcome-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <h3>¡Hola! Soy tu asistente RAG avanzado.</h3>
+                            <p>Tengo acceso a la documentación interna de arquitectura, código C# y la base de datos de producción mediante herramientas semánticas y relacionales.</p>
+                            <p>Pregúntame algo como:</p>
+                            <div class="suggestion-chips">
+                                <button class="suggestion-chip" onclick="useSuggestion('¿Cómo se procesan los pagos en el sistema?')">¿Cómo se procesan los pagos?</button>
+                                <button class="suggestion-chip" onclick="useSuggestion('Muestra el esquema de la base de datos')">Esquema de BD</button>
+                                <button class="suggestion-chip" onclick="useSuggestion('Dame los últimos 3 clientes y sus pedidos')">Clientes y Pedidos</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <form id="chat-form" class="chat-input-form">
+                        <textarea 
+                            id="chat-input" 
+                            placeholder="Escribe tu mensaje o pregunta aquí..." 
+                            rows="1"
+                            required
+                        ></textarea>
+                        <button type="submit" id="send-btn" class="send-button" title="Enviar consulta">
+                            <i data-lucide="send"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Workspace: Tool Execution Timeline -->
+            <aside class="tools-section">
+                <div class="tools-header">
+                    <h3><i data-lucide="cpu" class="icon-inline"></i> Ejecución de Herramientas</h3>
+                    <button class="clear-tools-btn" onclick="clearToolLogs()" title="Limpiar logs de herramientas">
+                        <i data-lucide="trash-2"></i>
+                    </button>
+                </div>
+                <div class="tools-log" id="tools-log-container">
+                    <div class="empty-logs-state">
+                        <i data-lucide="activity"></i>
+                        <p>Las llamadas a herramientas (plugins) que realice el Agente aparecerán aquí en tiempo real.</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Marked JS -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Highlight JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <!-- Mermaid JS -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <!-- Main Script -->
+    <script src="index.js"></script>
+</body>
+</html>
